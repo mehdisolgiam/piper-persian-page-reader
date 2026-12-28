@@ -2,90 +2,186 @@
 
 ### Give Persian Web Pages a Voice.
 
-A Chrome extension that transforms Persian web pages into spoken audio using locally running Piper Text-to-Speech (TTS).
+[English](README.md) | [فارسی](README_FA.md)
 
-## Overview
+Persian Reader is a Google Chrome extension that transforms Persian web pages into spoken audio using the locally running Piper Text-to-Speech (TTS) engine.
 
-Persian Reader makes Persian web content accessible through natural speech.
+It makes Persian web content easier to access by converting webpage text into speech directly through a local TTS server.
 
-It extracts text from the current web page and sends it to a local Piper TTS server to generate audio.
+## ✨ Features
 
-## Features
+- Persian text-to-speech.
+- Local audio generation using Piper TTS.
+- Play and pause controls.
+- Stop playback.
+- Audio playback timeline.
+- Seek through generated audio.
+- Download generated audio as a WAV file.
+- Playback continues when the extension popup is closed.
+- Local TTS processing without requiring a cloud-based speech service.
 
-- Persian text-to-speech
-- Local audio generation using Piper
-- Play and pause controls
-- Audio playback timeline
-- Seek through generated audio
-- Download generated audio
-- Playback continues when the popup is closed
+## 🛠️ Requirements
 
-## Requirements
+Before using the extension, make sure you have:
 
-- Google Chrome
-- Python
-- A locally running Piper TTS server
-- A compatible Persian Piper voice model
+- Google Chrome.
+- Python 3.
+- A locally running Piper TTS server.
+- A compatible Persian Piper voice model.
+- Required Python dependencies.
 
-## Installation
+## 📥 Installation
 
-1. Clone or download this repository.
-2. Open `chrome://extensions` in Chrome.
-3. Enable Developer Mode.
-4. Select Load unpacked.
-5. Choose the project folder.
+### 1. Clone the repository
 
-# Piper Persian Page Reader (Seekable Player)
+```bash
+git clone https://github.com/mehdisolgiam/piper-persian-page-reader.git
+cd piper-persian-page-reader
+```
 
-## 1) Install server dependencies
+### 2. Load the Chrome extension
+
+1. Open Google Chrome.
+2. Navigate to `chrome://extensions`.
+3. Enable **Developer mode**.
+4. Click **Load unpacked**.
+5. Select the `extension` folder inside the downloaded repository.
+
+The extension should now appear in your Chrome toolbar.
+
+## 🔊 Local Piper TTS Server Setup
+
+The extension communicates with a locally running Piper server.
+
+### 1. Install server dependencies
+
+Activate your Python virtual environment:
+
 ```bash
 cd ~/Persian-TTS
 source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
 pip install flask flask-cors
 ```
 
-Copy `server.py` from this package into `~/Persian-TTS/server.py`.
-Keep the model folder at:
-`~/Persian-TTS/Mana-Persian-Piper/fa_IR-mana-medium.onnx`
+Copy the `server.py` file from this repository into:
 
-## 2) Start the server
+```text
+~/Persian-TTS/server.py
+```
+
+Make sure your Persian Piper voice model is available at:
+
+```text
+~/Persian-TTS/Mana-Persian-Piper/fa_IR-mana-medium.onnx
+```
+
+The model file is not included in this repository.
+
+### 2. Start the server
+
 ```bash
 cd ~/Persian-TTS
 source .venv/bin/activate
 python server.py
 ```
-Check `http://127.0.0.1:8765/health`. It should show `{"status":"ok"}`.
 
-## 3) Load the extension
-1. Open `chrome://extensions`
-2. Enable Developer mode.
-3. Remove/disable the older Piper extension version.
-4. Choose "Load unpacked".
-5. Select this package's `extension` folder.
+Check the server health endpoint:
 
-## 4) Use
-Open a webpage, click the extension, then click "خواندن صفحه فعلی".
-The browser's audio player provides play/pause and a seek bar. Drag/click the seek bar to jump to a different time.
+```text
+http://127.0.0.1:8765/health
+```
 
+A successful response should look like:
 
-## Local TTS Server
+```json
+{"status":"ok"}
+```
 
-The extension communicates with a local Piper server at:
+### 3. Use the extension
 
-`http://127.0.0.1:8765/synthesize`
+1. Open a webpage containing Persian text.
+2. Click the Persian Reader extension icon.
+3. Click **خواندن صفحه فعلی**.
+4. Wait for the audio to be generated.
+5. Control playback using the extension popup.
 
-The server must be running before using the extension.
+The popup provides playback controls, including:
 
-## Privacy
+- Play
+- Pause
+- Stop
+- Seek through the audio timeline
+- Download the generated audio
 
-Text processing and audio generation are designed to happen locally through the Piper server.
+Playback can continue even after the popup is closed.
 
-Page text is sent to the configured local TTS endpoint.
+## 🔌 API
 
-## Project Status
+The extension communicates with the local Piper server through:
 
-Early development.
+```text
+http://127.0.0.1:8765/synthesize
+```
 
-## License
+It sends a POST request with JSON content:
 
-See the LICENSE file.
+```json
+{
+  "text": "Persian text to be converted into speech"
+}
+```
+
+The server returns the generated WAV audio.
+
+## 🔒 Privacy
+
+Persian Reader is designed to use a local Piper TTS server for speech generation.
+
+The extracted webpage text is sent to the configured local endpoint:
+
+```text
+http://127.0.0.1:8765
+```
+
+The project does not require a cloud-based TTS service for its described speech-generation workflow.
+
+## 🧰 Troubleshooting
+
+If the extension does not work, check the following:
+
+- Make sure the local Piper server is running.
+- Verify that `http://127.0.0.1:8765/health` is accessible.
+- Check that the Persian voice model exists at the path configured in `server.py`.
+- Make sure the required Python dependencies are installed.
+- Reload the extension from `chrome://extensions` after making code changes.
+
+## 🚧 Project Status
+
+**Early development.**
+
+Persian Reader is an ongoing project. Features, performance, and compatibility may improve in future releases.
+
+Feedback, bug reports, and contributions are welcome.
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome.
+
+If you encounter a problem or have an idea for improvement, please open an issue in the GitHub repository.
+
+## 👨‍💻 Developer
+
+**Mohammad Mahdi**
+
+GitHub: [@mehdisolgiam](https://github.com/mehdisolgiam)
+
+---
+
+**Persian Reader – Powered by Piper**
+
+*Give Persian Web Pages a Voice.*
