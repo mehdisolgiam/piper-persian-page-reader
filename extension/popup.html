@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persian Reader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app">
+
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><span>♫</span></div>
+        <div class="brand-text">
+          <h1>Persian Reader</h1>
+          <p>Powered by Piper</p>
+        </div>
+      </div>
+      <div class="version">BETA</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="sound-icon">◖))</div>
+        <h2>وب‌گردی کن، گوش بده!</h2>
+        <p>صفحه‌های فارسی را به صدایی طبیعی و روان تبدیل کن.</p>
+      </div>
+    </section>
+
+    <section class="status-card">
+      <div class="status-indicator"></div>
+      <div class="status-info">
+        <span class="status-label">وضعیت موتور صوتی</span>
+        <strong id="status">آماده خواندن صفحه</strong>
+      </div>
+      <div class="engine-badge">PIPER AI</div>
+    </section>
+
+    <button id="readBtn" class="primary">
+      <span class="play-icon">▶</span>
+      <span>خواندن صفحه فعلی</span>
+    </button>
+
+    <section id="playerArea" class="player-area hidden">
+
+      <div class="section-heading">
+        <span class="heading-icon">♫</span>
+        <span>پخش‌کننده صوتی</span>
+      </div>
+
+      <div class="track-card">
+        <div class="track-art">
+          <span>♫</span>
+        </div>
+
+        <div class="track-info">
+          <strong>صدای صفحه فعلی</strong>
+          <span>Persian · Piper Voice</span>
+        </div>
+
+        <div id="playingIndicator" class="playing-indicator">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <audio id="audio" preload="metadata"></audio>
+
+      <div class="timeline-container">
+        <input
+          id="seekBar"
+          class="seek-bar"
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          step="1"
+          aria-label="موقعیت پخش"
+          disabled
+        >
+
+        <div class="time-row">
+          <span id="currentTime">00:00</span>
+          <span id="duration">00:00</span>
+        </div>
+      </div>
+
+      <div class="playback-controls">
+        <button id="playPauseBtn" class="play-pause-btn" disabled
+                aria-label="پخش">
+          ▶
+        </button>
+      </div>
+
+      <p class="hint">
+        برای رفتن به قسمت دلخواه، نوار زمان را جابه‌جا کن.
+      </p>
+    </section>
+
+    <button id="stopBtn" class="secondary" disabled>
+      <span>■</span>
+      توقف کامل
+    </button>
+
+    <button id="downloadBtn" class="download-btn" disabled>
+      <span class="download-icon">↓</span>
+      <span>دانلود فایل صوتی</span>
+      <span class="file-format">WAV</span>
+    </button>
+
+    <footer>
+      <div class="footer-line"></div>
+      <p>Give Persian Web Pages a Voice.</p>
+      <span>Powered by Piper Text-to-Speech</span>
+    </footer>
+
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

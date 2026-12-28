@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Piper Persian Page Reader",
+  "version": "1.2.0",
+  "description": "Read the current Chrome page using local Persian Piper TTS.",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "offscreen"
+  ],
+
+  "host_permissions": [
+    "http://127.0.0.1:8765/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_title": "خواندن صفحه با Piper",
+    "default_popup": "popup.html"
+  }
+  
+}

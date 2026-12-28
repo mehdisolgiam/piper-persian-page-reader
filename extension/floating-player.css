@@ -1,0 +1,116 @@
+#piper-floating-player {
+  position: fixed;
+  top: 100px;
+  right: 25px;
+
+  width: 280px;
+
+  z-index: 2147483647;
+
+  direction: rtl;
+  color: #f5f5ff;
+
+  background: #191e32;
+
+  border: 1px solid rgba(139,124,255,0.35);
+  border-radius: 15px;
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+
+  font-family: Tahoma, sans-serif;
+  overflow: hidden;
+}
+
+#piper-floating-player * {
+  box-sizing: border-box;
+}
+
+#piper-floating-player .piper-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px;
+
+  background: linear-gradient(110deg,#7666ee,#9b78f5);
+
+  cursor: move;
+  user-select: none;
+}
+
+#piper-floating-player .piper-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#piper-floating-player button {
+  width: 30px;
+  height: 30px;
+
+  border: none;
+  border-radius: 8px;
+
+  color: white;
+  background: rgba(255,255,255,0.15);
+
+  cursor: pointer;
+  font-size: 15px;
+}
+
+#piper-floating-player button:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+#piper-floating-player .piper-body {
+  padding: 15px;
+}
+
+#piper-floating-player #piper-status {
+  margin-bottom: 15px;
+
+  color: #54dfd0;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+#piper-floating-player .piper-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+#piper-floating-player .piper-controls button {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: #7666ee;
+  font-size: 17px;
+}
+
+#piper-floating-player #piper-seek {
+  width: 100%;
+  accent-color: #8b7cff;
+  cursor: pointer;
+}
+
+#piper-floating-player .piper-time {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  color: #969bb7;
+
+  font-size: 10px;
+  direction: ltr;
+}
+
+#piper-floating-player.minimized .piper-body {
+  display: none;
+}
